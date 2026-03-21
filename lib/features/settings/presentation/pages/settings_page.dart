@@ -73,7 +73,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                         ),
                       );
                   if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('设置已保存')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('设置已保存')),
+                  );
                 },
                 child: const Text('保存设置'),
               ),
