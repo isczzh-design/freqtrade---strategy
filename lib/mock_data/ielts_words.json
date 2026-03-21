@@ -1,0 +1,59 @@
+[
+  {
+    "id": "ielts_001",
+    "word": "abandon",
+    "chineseMeaning": "放弃；抛弃",
+    "phonetic": "/əˈbændən/",
+    "audioUrl": "https://example.com/audio/abandon.mp3",
+    "category": "ielts",
+    "difficulty": 2,
+    "sourceId": "ielts",
+    "exampleSentences": [
+      {
+        "id": "ielts_001_ex_1",
+        "englishSentence": "Many students abandon useful review plans before the exam.",
+        "chineseTranslation": "很多学生会在考试前放弃有用的复习计划。",
+        "targetWord": "abandon",
+        "sortOrder": 1
+      }
+    ]
+  },
+  {
+    "id": "ielts_002",
+    "word": "acquire",
+    "chineseMeaning": "获得；习得",
+    "phonetic": "/əˈkwaɪər/",
+    "audioUrl": "https://example.com/audio/acquire.mp3",
+    "category": "ielts",
+    "difficulty": 2,
+    "sourceId": "ielts",
+    "exampleSentences": [
+      {
+        "id": "ielts_002_ex_1",
+        "englishSentence": "Learners acquire vocabulary faster through spaced review.",
+        "chineseTranslation": "学习者通过间隔复习能更快习得词汇。",
+        "targetWord": "acquire",
+        "sortOrder": 1
+      }
+    ]
+  },
+  {
+    "id": "ielts_003",
+    "word": "allocate",
+    "chineseMeaning": "分配；拨出",
+    "phonetic": "/ˈæləkeɪt/",
+    "audioUrl": "https://example.com/audio/allocate.mp3",
+    "category": "ielts",
+    "difficulty": 3,
+    "sourceId": "ielts",
+    "exampleSentences": [
+      {
+        "id": "ielts_003_ex_1",
+        "englishSentence": "You should allocate more time to overdue review tasks.",
+        "chineseTranslation": "你应该给逾期复习任务分配更多时间。",
+        "targetWord": "allocate",
+        "sortOrder": 1
+      }
+    ]
+  }
+]
