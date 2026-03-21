@@ -1,0 +1,59 @@
+[
+  {
+    "id": "toefl_001",
+    "word": "derive",
+    "chineseMeaning": "获得；推导出",
+    "phonetic": "/dɪˈraɪv/",
+    "audioUrl": "https://example.com/audio/derive.mp3",
+    "category": "toefl",
+    "difficulty": 3,
+    "sourceId": "toefl",
+    "exampleSentences": [
+      {
+        "id": "toefl_001_ex_1",
+        "englishSentence": "Researchers derive better retention from structured practice.",
+        "chineseTranslation": "研究人员从结构化练习中获得更好的记忆保持效果。",
+        "targetWord": "derive",
+        "sortOrder": 1
+      }
+    ]
+  },
+  {
+    "id": "toefl_002",
+    "word": "retain",
+    "chineseMeaning": "保留；记住",
+    "phonetic": "/rɪˈteɪn/",
+    "audioUrl": "https://example.com/audio/retain.mp3",
+    "category": "toefl",
+    "difficulty": 2,
+    "sourceId": "toefl",
+    "exampleSentences": [
+      {
+        "id": "toefl_002_ex_1",
+        "englishSentence": "Students retain words better when they review them on time.",
+        "chineseTranslation": "学生按时复习时能更好地记住单词。",
+        "targetWord": "retain",
+        "sortOrder": 1
+      }
+    ]
+  },
+  {
+    "id": "toefl_003",
+    "word": "simulate",
+    "chineseMeaning": "模拟；仿真",
+    "phonetic": "/ˈsɪmjuleɪt/",
+    "audioUrl": "https://example.com/audio/simulate.mp3",
+    "category": "toefl",
+    "difficulty": 3,
+    "sourceId": "toefl",
+    "exampleSentences": [
+      {
+        "id": "toefl_003_ex_1",
+        "englishSentence": "Mock exams simulate the pressure of real tests.",
+        "chineseTranslation": "模拟考试能模拟真实考试的压力。",
+        "targetWord": "simulate",
+        "sortOrder": 1
+      }
+    ]
+  }
+]
