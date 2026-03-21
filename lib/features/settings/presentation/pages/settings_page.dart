@@ -30,7 +30,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             padding: const EdgeInsets.all(16),
             children: [
               DropdownButtonFormField<int>(
-                value: _dailyCount,
+                initialValue: _dailyCount,
                 decoration: const InputDecoration(labelText: '每日新学数量'),
                 items: const [5, 10, 15, 20]
                     .map((e) => DropdownMenuItem<int>(value: e, child: Text('$e 个')))
@@ -39,7 +39,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: _sourceCode,
+                initialValue: _sourceCode,
                 decoration: const InputDecoration(labelText: '词库选择'),
                 items: const [
                   DropdownMenuItem(value: 'ielts', child: Text('雅思')),
@@ -54,7 +54,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 title: const Text('学习页显示整句翻译'),
               ),
               DropdownButtonFormField<String>(
-                value: _pronunciationType,
+                initialValue: _pronunciationType,
                 decoration: const InputDecoration(labelText: '发音设置'),
                 items: const [
                   DropdownMenuItem(value: 'us', child: Text('美音')),
@@ -72,9 +72,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                           pronunciationType: _pronunciationType,
                         ),
                       );
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('设置已保存')));
-                  }
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('设置已保存')),
+                  );
                 },
                 child: const Text('保存设置'),
               ),
