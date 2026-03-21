@@ -71,8 +71,8 @@ class TodayTaskPage extends ConsumerWidget {
               ),
            const Card(
   child: ListTile(
-    title: const Text('复习规则'),
-    subtitle: const Text('学习后按第2/4/7/15/30天复习，且每轮必须通过英译中 + 中填英。'),
+    title:  Text('复习规则'),
+    subtitle:  Text('学习后按第2/4/7/15/30天复习，且每轮必须通过英译中 + 中填英。'),
   ),
 ),
             ],
