@@ -13,6 +13,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   int? _dailyCount;
   String? _sourceCode;
   bool? _showTranslation;
+  String? _pronunciationType;
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +25,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           _dailyCount ??= data.dailyNewWordCount;
           _sourceCode ??= data.selectedSourceCode;
           _showTranslation ??= data.showSentenceTranslation;
+          _pronunciationType ??= data.pronunciationType;
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
               DropdownButtonFormField<int>(
-                value: _dailyCount,
+                initialValue: _dailyCount,
                 decoration: const InputDecoration(labelText: '每日新学数量'),
                 items: const [5, 10, 15, 20]
                     .map((e) => DropdownMenuItem<int>(value: e, child: Text('$e 个')))
@@ -37,7 +39,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: _sourceCode,
+                initialValue: _sourceCode,
                 decoration: const InputDecoration(labelText: '词库选择'),
                 items: const [
                   DropdownMenuItem(value: 'ielts', child: Text('雅思')),
@@ -51,6 +53,14 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 onChanged: (value) => setState(() => _showTranslation = value),
                 title: const Text('学习页显示整句翻译'),
               ),
+              DropdownButtonFormField<String>(
+                initialValue: _pronunciationType,
+                decoration: const InputDecoration(labelText: '发音设置'),
+                items: const [
+                  DropdownMenuItem(value: 'us', child: Text('美音')),
+                ],
+                onChanged: (value) => setState(() => _pronunciationType = value),
+              ),
               const SizedBox(height: 24),
               FilledButton(
                 onPressed: () async {
@@ -59,11 +69,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                           dailyNewWordCount: _dailyCount,
                           selectedSourceCode: _sourceCode,
                           showSentenceTranslation: _showTranslation,
+                          pronunciationType: _pronunciationType,
                         ),
                       );
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('设置已保存')));
-                  }
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('设置已保存')));
                 },
                 child: const Text('保存设置'),
               ),

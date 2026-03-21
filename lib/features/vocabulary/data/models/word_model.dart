@@ -40,6 +40,34 @@ class WordModel extends Word {
     );
   }
 
+  factory WordModel.fromDb({
+    required Map<String, Object?> wordMap,
+    required List<Map<String, Object?>> sentenceMaps,
+  }) {
+    return WordModel(
+      id: wordMap['id'] as String,
+      word: wordMap['word'] as String,
+      chineseMeaning: wordMap['chinese_meaning'] as String,
+      phonetic: wordMap['phonetic'] as String?,
+      audioUrl: wordMap['audio_url'] as String?,
+      category: wordMap['category'] as String,
+      difficulty: wordMap['difficulty'] as int?,
+      sourceId: wordMap['source_id'] as String,
+      exampleSentences: sentenceMaps
+          .map(
+            (item) => ExampleSentence(
+              id: item['id'] as String,
+              wordId: item['word_id'] as String,
+              englishSentence: item['english_sentence'] as String,
+              chineseTranslation: item['chinese_translation'] as String,
+              targetWord: item['target_word'] as String,
+              sortOrder: item['sort_order'] as int? ?? 0,
+            ),
+          )
+          .toList(),
+    );
+  }
+
   static Future<List<WordModel>> fromAsset(String assetPath) async {
     final raw = await rootBundle.loadString(assetPath);
     final list = jsonDecode(raw) as List<dynamic>;

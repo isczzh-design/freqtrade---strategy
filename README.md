@@ -22,14 +22,18 @@
 - 设置页：每日新学数量、词库切换、是否显示句子翻译。
 - 统计页：今日与累计核心数据。
 - Mock 词库：雅思 / 托福样例词库，可替换为真实 API。
+- 启动初始化页：启动时自动初始化数据库并将 mock 词库写入本地 SQLite 缓存。
 
 ## 项目结构
 
 ```text
+android/
 lib/
+├── bootstrap/
 ├── app/
 ├── core/
 ├── features/
+│   ├── splash/
 │   ├── home/
 │   ├── learning/
 │   ├── review/
@@ -42,7 +46,7 @@ lib/
 ## 运行说明
 
 ### 1. 安装 Flutter
-确保本机已安装 Flutter 3.22+ 与 Android Studio / Android SDK。
+确保本机已安装 Flutter 3.22+、Android Studio、Android SDK，并且 `flutter doctor` 无红色错误。
 
 ### 2. 拉取依赖
 
@@ -56,7 +60,19 @@ flutter pub get
 flutter run
 ```
 
-如果连接的是 Android 设备或模拟器，将直接启动 App。
+如果连接的是 Android 设备或模拟器，将直接启动 App。首次启动会进入 Splash 初始化页，并将雅思 / 托福 mock 词库写入 SQLite。
+
+### 4. 运行测试
+
+```bash
+flutter test
+```
+
+### 5. 静态检查
+
+```bash
+flutter analyze
+```
 
 ## 构建说明
 
@@ -86,6 +102,31 @@ build/app/outputs/flutter-apk/app-release.apk
 4. 执行 `flutter build apk --release`。
 5. 到 `build/app/outputs/flutter-apk/` 目录获取 APK。
 
+## 没有本地 Flutter 环境怎么办
+
+如果你本地没有 Flutter / Android SDK，可以直接使用仓库内置的 GitHub Actions 工作流：
+
+1. 把仓库推到 GitHub。
+2. 进入 **Actions** 页面。
+3. 选择 **Android APK CI**。
+4. 点击 **Run workflow** 手动触发，或者向 `main` / `master` / `work` 分支推送代码。
+5. 等待工作流完成后，在本次运行的 **Artifacts** 中下载 `review-first-vocab-apk`。
+
+该工作流会自动执行：
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release
+```
+
+对应工作流文件：
+
+```text
+.github/workflows/android-apk.yml
+```
+
 ## 说明
 
-当前环境中未预装 Flutter SDK，因此本仓库代码已按 Flutter 工程结构组织，但需要在安装 Flutter 的机器上执行 `flutter pub get`、`flutter test` 与 `flutter build apk`。
+当前仓库已经补齐为更接近标准 Flutter App 的目录结构，但如果你的执行环境没有 Flutter SDK / Android SDK，仍然需要在本地开发机上执行 `flutter pub get`、`flutter analyze`、`flutter test` 与 `flutter build apk --release` 完成最终验证。

@@ -15,6 +15,7 @@ import 'package:vocab_review_app/features/stats/data/repositories/stats_reposito
 import 'package:vocab_review_app/features/stats/domain/entities/daily_stats.dart';
 import 'package:vocab_review_app/features/stats/domain/repositories/stats_repository.dart';
 import 'package:vocab_review_app/features/vocabulary/data/datasources/mock_vocabulary_remote_data_source.dart';
+import 'package:vocab_review_app/features/vocabulary/data/datasources/vocabulary_local_data_source.dart';
 import 'package:vocab_review_app/features/vocabulary/data/repositories/vocabulary_repository_impl.dart';
 import 'package:vocab_review_app/features/vocabulary/domain/entities/word.dart';
 import 'package:vocab_review_app/features/vocabulary/domain/repositories/vocabulary_repository.dart';
@@ -24,7 +25,8 @@ final schedulerProvider = Provider((ref) => const SpacedRepetitionScheduler());
 final reviewLocalDataSourceProvider = Provider((ref) => ReviewLocalDataSource());
 final settingsLocalDataSourceProvider = Provider((ref) => SettingsLocalDataSource());
 final statsLocalDataSourceProvider = Provider((ref) => StatsLocalDataSource());
-final vocabularyRepositoryProvider = Provider<VocabularyRepository>((ref) => VocabularyRepositoryImpl(MockVocabularyRemoteDataSource()));
+final vocabularyLocalDataSourceProvider = Provider((ref) => VocabularyLocalDataSource());
+final vocabularyRepositoryProvider = Provider<VocabularyRepository>((ref) => VocabularyRepositoryImpl(MockVocabularyRemoteDataSource(), ref.watch(vocabularyLocalDataSourceProvider)));
 final reviewRepositoryProvider = Provider<ReviewRepository>((ref) => ReviewRepositoryImpl(ref.watch(reviewLocalDataSourceProvider)));
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) => SettingsRepositoryImpl(ref.watch(settingsLocalDataSourceProvider)));
 final statsRepositoryProvider = Provider<StatsRepository>((ref) => StatsRepositoryImpl(ref.watch(reviewLocalDataSourceProvider), ref.watch(statsLocalDataSourceProvider)));
@@ -60,6 +62,7 @@ final todayTaskProvider = FutureProvider<TodayTaskState>((ref) async {
   final reviewLocal = ref.watch(reviewLocalDataSourceProvider);
   final today = AppDateUtils.toDateKey(DateTime.now());
   final settings = await settingsRepo.getSettings();
+  await vocabRepo.ensureSeeded(settings.selectedSourceCode);
   final allWords = await vocabRepo.fetchWords(sourceCode: settings.selectedSourceCode, limit: 100, offset: 0);
   final plans = await reviewRepo.getPendingPlansDueOnOrBefore(today);
   final wordsById = {for (final word in allWords) word.id: word};

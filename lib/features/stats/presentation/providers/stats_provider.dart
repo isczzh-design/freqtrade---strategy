@@ -5,6 +5,7 @@ import 'package:vocab_review_app/features/home/presentation/providers/today_task
 final statsProvider = FutureProvider((ref) async {
   final task = await ref.watch(todayTaskProvider.future);
   final todayKey = AppDateUtils.toDateKey(DateTime.now());
+  final wordProgressList = await ref.watch(reviewLocalDataSourceProvider).getWordProgressList();
   return {
     'date': todayKey,
     'dueReviewCount': task.dueReviewCount,
@@ -15,5 +16,6 @@ final statsProvider = FutureProvider((ref) async {
     'totalAnsweredCount': task.stats.totalAnsweredCount,
     'totalWrongCount': task.stats.totalWrongCount,
     'totalHintUsedCount': task.stats.totalHintUsedCount,
+    'wordProgressList': wordProgressList,
   };
 });

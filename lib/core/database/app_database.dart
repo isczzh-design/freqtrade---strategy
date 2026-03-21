@@ -21,6 +21,38 @@ class AppDatabase {
       version: 1,
       onCreate: (db, version) async {
         await db.execute('''
+          CREATE TABLE vocabulary_sources (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            code TEXT NOT NULL UNIQUE,
+            type TEXT NOT NULL,
+            base_url TEXT,
+            is_enabled INTEGER NOT NULL
+          )
+        ''');
+        await db.execute('''
+          CREATE TABLE words (
+            id TEXT PRIMARY KEY,
+            word TEXT NOT NULL,
+            chinese_meaning TEXT NOT NULL,
+            phonetic TEXT,
+            audio_url TEXT,
+            category TEXT NOT NULL,
+            difficulty INTEGER,
+            source_id TEXT NOT NULL
+          )
+        ''');
+        await db.execute('''
+          CREATE TABLE example_sentences (
+            id TEXT PRIMARY KEY,
+            word_id TEXT NOT NULL,
+            english_sentence TEXT NOT NULL,
+            chinese_translation TEXT NOT NULL,
+            target_word TEXT NOT NULL,
+            sort_order INTEGER NOT NULL
+          )
+        ''');
+        await db.execute('''
           CREATE TABLE settings (
             id INTEGER PRIMARY KEY,
             daily_new_word_count INTEGER NOT NULL,
@@ -91,6 +123,22 @@ class AppDatabase {
           'pronunciation_type': 'us',
           'show_sentence_translation': 1,
           'review_first_required': 1,
+        });
+        await db.insert('vocabulary_sources', {
+          'id': 'source_ielts',
+          'name': 'IELTS',
+          'code': 'ielts',
+          'type': 'mock',
+          'base_url': null,
+          'is_enabled': 1,
+        });
+        await db.insert('vocabulary_sources', {
+          'id': 'source_toefl',
+          'name': 'TOEFL',
+          'code': 'toefl',
+          'type': 'mock',
+          'base_url': null,
+          'is_enabled': 1,
         });
       },
     );

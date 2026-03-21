@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vocab_review_app/features/home/presentation/pages/today_task_page.dart';
+import 'package:vocab_review_app/features/splash/presentation/pages/splash_page.dart';
 
 class VocabularyReviewApp extends StatelessWidget {
   const VocabularyReviewApp({super.key});
@@ -15,7 +15,7 @@ class VocabularyReviewApp extends StatelessWidget {
         appBarTheme: const AppBarTheme(centerTitle: true),
         useMaterial3: true,
       ),
-      home: const TodayTaskPage(),
+      home: const SplashPage(),
     );
   }
 }
